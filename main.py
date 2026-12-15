@@ -14,8 +14,7 @@ def calc_rate_constant(A, Ea, T):
   R = 8.314  # 理想氣體常數 J/(mol*K)
   return A * np.exp(-Ea / (R * T))
 
-
-# 3. 連續反應微分方程組：A -> B -> C
+#連續反應微分方程組：A <-> B -> C
 def consecutive_ode(t, y, k1, k2):
   conc_A, conc_B, conc_C = y
   dAdt = -k1 * conc_A
@@ -24,20 +23,17 @@ def consecutive_ode(t, y, k1, k2):
   return np.array([dAdt, dBdt, dCdt])
 
 
-# 4. 主程式執行區塊
+#主程式執行區塊
 if __name__ == "__main__":
-  # 設定溫度與反應參數
-  T = 320.0  # 反應溫度 320 K (約 46.85°C)
-  k1 = calc_rate_constant(A=1e8, Ea=52000, T=T)
-  k2 = calc_rate_constant(A=5e7, Ea=54000, T=T)
+  T = 320.0                                       #反應溫度 
+  k1 = calc_rate_constant(A=1e8, Ea=52000, T=T)   #反應常數1
+  k2 = calc_rate_constant(A=5e7, Ea=54000, T=T)   #反應常數2
+  y0 = np.array([1.0, 0.0, 0.0])      # 初始濃度
+  t_values = np.linspace(0, 30, 301)  # 模擬 0 到 30 秒(可將間隔從301調為更大數字)
+  dt = t_values[1] - t_values[0]      # dt 變更小理論會變準
 
-  # 初始濃度 [A]=1.0 M, [B]=0.0 M, [C]=0.0 M
-  y0 = np.array([1.0, 0.0, 0.0])
-  t_values = np.linspace(0, 30, 301)  # 模擬 0 到 30 秒
-  dt = t_values[1] - t_values[0]
-
-  y_history = np.zeros((len(t_values), 3))
-  y_history[0] = y0
+  y_history = np.zeros((len(t_values), 3))  #創造用來儲存反應過程的空陣列
+  y_history[0] = y0                         #第一組即為初始條件
 
   for i in range(len(t_values) - 1):
     y_history[i + 1] = rk4_step(consecutive_ode, t_values[i], y_history[i], dt, k1, k2)
