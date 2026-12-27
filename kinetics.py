@@ -40,3 +40,40 @@ def ode_parallel(t: float, y: np.ndarray, k1: float, k2: float) -> np.ndarray:
   dBdt = k1 * A
   dCdt = k2 * A
   return np.array([dAdt, dBdt, dCdt], dtype=float)
+def ode_non_isothermal_consecutive(
+    t: float,
+    y: np.ndarray,
+    A1: float,
+    Ea1: float,
+    A2: float,
+    Ea2: float,
+    dH1: float,
+    dH2: float,
+    rho_Cp: float,
+    UA_V: float,
+    T_coolant: float,
+) -> np.ndarray:
+  """非等溫連續反應 (A -> B -> C) 質量與能量聯立微分方程組。
+
+  狀態向量 y = [A, B, C, T]，其中 T 為反應器即時絕對溫度 (K)。
+  dT/dt = [ (-dH1)*r1 + (-dH2)*r2 - (UA/V)*(T - T_coolant) ] / (rho * Cp)
+  """
+  A, B, C, T = y
+  # 限制溫度下限避免數值發散
+  T_safe = max(T, 1.0)
+  k1 = arrhenius_k(A1, Ea1, T_safe)
+  k2 = arrhenius_k(A2, Ea2, T_safe)
+
+  r1 = k1 * A
+  r2 = k2 * B
+
+  dAdt = -r1
+  dBdt = r1 - r2
+  dCdt = r2
+
+  # 反應放熱項 + 冷卻夾套移除熱量項
+  heat_gen = (-dH1) * r1 + (-dH2) * r2
+  heat_rem = UA_V * (T_safe - T_coolant)
+  dTdt = (heat_gen - heat_rem) / rho_Cp
+
+  return np.array([dAdt, dBdt, dCdt, dTdt], dtype=float)
