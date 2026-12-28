@@ -86,3 +86,29 @@ R^2 = 1 - [ sum( (y_exp - y_sim)^2 ) / sum( (y_exp - y_exp_avg)^2 ) ]
 <img width="1243" height="546" alt="image 雙溫度比較" src="https://github.com/user-attachments/assets/c838383b-81b0-4abf-b862-ef63997687f2" />
 <img width="1053" height="505" alt="image 過熱崩潰" src="https://github.com/user-attachments/assets/4a33d740-2f12-4f9f-aa17-5e5157e9ab9e" />
 <img width="1257" height="567" alt="image 實驗模擬" src="https://github.com/user-attachments/assets/9d322433-9772-4c33-a240-ccd3c245ebd5" />
+
+## 5. 程式架構說明（理論與模組對應）
+
+本專案依照功能將程式拆成數個獨立的 `.py` 檔案，讓物理公式、數值計算與網頁介面各自獨立、方便維護：
+
+| 檔案名稱 | 主要函式 | 對應的理論原理與實作功能 |
+| :--- | :--- | :--- |
+| **`kinetics.py`** | `arrhenius_k()`<br>`ode_consecutive()`<br>`ode_reversible()`<br>`ode_parallel()`<br>`ode_non_isothermal_consecutive()` | 實作 **Arrhenius 公式** 與四種反應的 **微分方程組（ODEs）**。所有微分方程都統一輸入 `(t, y, *args)` 的格式，讓等溫濃度模型與非等溫熱失控模型（`[A, B, C, T]`）都能共用同一個求解器。 |
+| **`solver.py`** | `rk4_step()`<br>`integrate_rk4()`<br>`verify_solver_accuracy()` | 實作手寫的 **RK4 四階龍格-庫塔法** 單步與全時域積分；並用 `scipy.integrate.solve_ivp` 驗證數值誤差與質量守恆。 |
+| **`optimizer.py`** | `generate_synthetic_experiment()`<br>`fit_consecutive_kinetics()` | 負責產生模擬實驗數據，並呼叫 `scipy.optimize.curve_fit` 執行 **最小平方法參數擬合**，反推 k1, k2 的最佳數值、誤差範圍與 R^2。 |
+| **`plots.py`** | `analyze_consecutive_metrics()`<br>`plot_concentration_profile()`<br>`plot_temperature_comparison()`<br>`plot_non_isothermal_profile()`<br>`plot_parameter_fitting()` | 負責找出中間產物最高點（t_max）與半衰期，並使用 `Matplotlib` 畫出濃度變化圖、雙溫度疊圖、雙 Y 軸溫度飆升圖與擬合散點圖。 |
+| **`app.py`** | Streamlit 網頁主程式 | 整合上述所有模組，建立三個功能分頁（Tabs）、左側參數滑桿、上方 KPI 指標卡片、熱失控警告提示與 CSV 數據下載按鈕。 |
+| **`main_2.py`** | `run_phase1_demo()` | 終端機測試腳本，用來快速驗證手寫 RK4 的計算精度。 |
+
+---
+
+## 6. 參考資料來源
+
+1. **教科書參考：**
+   * Fogler, H. S. (2020). *Elements of Chemical Reaction Engineering* (6th ed.). Prentice Hall.（反應速率定律、非等溫反應器設計與熱失控分析）
+   * Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed.). McGraw-Hill.（四階龍格-庫塔法 RK4 公式推導與誤差分析）
+2. **官方套件文件：**
+   * SciPy 官方文件（`scipy.integrate.solve_ivp` 與 `scipy.optimize.curve_fit`）：https://docs.scipy.org/doc/scipy/
+   * NumPy 官方文件：https://numpy.org/doc/
+   * Streamlit 官方文件：https://docs.streamlit.io/
+   * Matplotlib 官方文件：https://matplotlib.org/stable/
