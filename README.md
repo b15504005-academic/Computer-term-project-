@@ -75,7 +75,7 @@ R^2 = 1 - [ sum( (y_exp - y_sim)^2 ) / sum( (y_exp - y_exp_avg)^2 ) ]
 ### 安裝步驟
 1. 複製本儲存庫至本機：
    ```bash
-   git clone [https://github.com/b15504005-academic/Computer-term-project-.git](https://github.com/b15504005-academic/Computer-term-project-.git)
+   git clone https://github.com/b15504005-academic/Computer-term-project-.git
    cd Computer-term-project-
    ```
 2. 安裝所需相依套件：
