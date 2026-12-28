@@ -22,21 +22,20 @@ st.set_page_config(
     page_title="化學反應動力學與製程最佳化模擬器", page_icon="🧪", layout="wide"
 )
 
+# 網頁名字
 st.title("🧪 互動式化學反應動力學與製程最佳化模擬器")
 st.markdown(
     "整合 **自研 RK4 數值求解器**、**非等溫熱失控分析** 與 **非線性實驗數據參數擬合**"
 )
 
-# 建立三個功能分頁
+# 三個功能分頁
 tab1, tab2, tab3 = st.tabs([
     "📈 1. 等溫反應器動態模擬",
     "🔥 2. 非等溫熱力學耦合 (熱失控模擬)",
     "🎯 3. 實驗數據參數擬合 (Curve Fitting)",
 ])
 
-# ==============================================================================
 # TAB 1: 等溫反應器動態模擬 (保留第二階段完整功能)
-# ==============================================================================
 with tab1:
   col_ctrl, col_main = st.columns([1, 2.6])
 
@@ -122,7 +121,7 @@ with tab1:
           f"{reaction_type} @ T = {T_celsius:.1f} °C ({T_kelvin:.2f} K)",
           highlight_peak_idx=peak_idx,
       )
-    st.pyplot(fig1)
+    st.pyplot(fig1,use_container_width=False)
 
 # ==============================================================================
 # TAB 2: 非等溫批次反應器 (能量平衡與熱失控分析)
@@ -199,7 +198,7 @@ with tab2:
       )
 
     fig2 = plot_non_isothermal_profile(t_noniso, y_noniso, T_limit_C=T_limit_C)
-    st.pyplot(fig2)
+    st.pyplot(fig2,use_container_width=False)
 
 # ==============================================================================
 # TAB 3: 實驗數據參數擬合 (Nonlinear Least Squares Parameter Estimation)
@@ -256,4 +255,4 @@ with tab3:
       fig3 = plot_parameter_fitting(
           t_exp, y_exp, fit_res["t_fit"], fit_res["y_fit"], fit_res["r_squared"]
       )
-      st.pyplot(fig3)
+      st.pyplot(fig3,use_container_width=False)

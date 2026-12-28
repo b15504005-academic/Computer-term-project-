@@ -69,15 +69,17 @@ R^2 = 1 - [ sum( (y_exp - y_sim)^2 ) / sum( (y_exp - y_exp_avg)^2 ) ]
 ## 3. 安裝與使用方式
 
 ### 執行環境與必要套件
-執行環境與必要套件
-Python 版本： Python 3.10 以上
-必要套件： numpy、scipy、matplotlib、pandas、streamlit
+    執行環境與必要套件
+    Python 版本： Python 3.10 以上
+    必要套件： numpy、scipy、matplotlib、pandas、streamlit
 
 ### 安裝步驟
-1. 複製本儲存庫至本機：
-   git clone [https://github.com/b15504005-academic/Computer-term-project-.git](https://github.com/b15504005-academic/Computer-term-project-.git)
-   cd Computer-term-project-
+    複製本儲存庫至本機：
+    git clone [https://github.com/b15504005-academic/Computer-term-project-.git](https://github.com/b15504005-academic/Computer-term-project-.git)
+    cd Computer-term-project-
 
 ### 執行方式
-    streamlit run app.py
+    在終端機中輸入:streamlit run app.py
     執行後瀏覽器會自動打開 http://localhost:8501。點選上方三個分頁即可切換功能，拖拉左側滑桿就能即時看到曲線變化，也能在下方表格下載 CSV 數據檔
+
+## 4. 成果展示

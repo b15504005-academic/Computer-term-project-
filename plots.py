@@ -1,6 +1,10 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
+# 設定 Matplotlib 使用 Windows 內建的微軟正黑體顯示中文，並修正負號顯示
+plt.rcParams["font.sans-serif"] = ["Microsoft JhengHei", "SimHei", "Arial"]
+plt.rcParams["axes.unicode_minus"] = False
+
 
 def analyze_consecutive_metrics(
     t_values: np.ndarray, y_history: np.ndarray
@@ -37,10 +41,10 @@ def plot_concentration_profile(
     highlight_peak_idx: int | None = None,
 ):
   """繪製濃度-時間變化圖，並可選擇標註特定物種的最高點"""
-  fig, ax = plt.subplots(figsize=(8, 5))
+  fig, ax = plt.subplots(figsize=(5.5, 3.0), dpi=90)
 
   for idx, name in enumerate(species_names):
-    ax.plot(t_values, y_history[:, idx], label=f"[{name}]", linewidth=2.2)
+    ax.plot(t_values, y_history[:, idx], label=f"[{name}]", linewidth=2.0)
 
   # 若有指定要標註最高點的物種（例如中間產物 B）
   if highlight_peak_idx is not None:
@@ -49,23 +53,25 @@ def plot_concentration_profile(
     y_peak = y_history[peak_i, highlight_peak_idx]
     target_name = species_names[highlight_peak_idx]
 
-    ax.scatter([t_peak], [y_peak], color="crimson", zorder=5, s=45)
+    ax.scatter([t_peak], [y_peak], color="crimson", zorder=5, s=40)
     ax.annotate(
         f"Max [{target_name}] = {y_peak:.3f} M\n@ t = {t_peak:.2f} s",
         xy=(t_peak, y_peak),
-        xytext=(t_peak + 0.1 * t_values[-1], y_peak * 0.9),
+        xytext=(t_peak + 0.1 * t_values[-1], y_peak * 0.85),
         arrowprops=dict(arrowstyle="->", color="crimson", lw=1.2),
-        fontsize=9.5,
+        fontsize=8.5,
         bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="crimson", alpha=0.8),
     )
 
-  ax.set_title(title, fontsize=13, fontweight="bold")
-  ax.set_xlabel("Time (s)", fontsize=11)
-  ax.set_ylabel("Concentration (M)", fontsize=11)
-  ax.legend(frameon=True, fontsize=10)
+  ax.set_title(title, fontsize=11, fontweight="bold")
+  ax.set_xlabel("Time (s)", fontsize=9.5)
+  ax.set_ylabel("Concentration (M)", fontsize=9.5)
+  ax.legend(frameon=True, fontsize=8.5)
   ax.grid(True, linestyle="--", alpha=0.5)
   fig.tight_layout()
   return fig
+
+
 def plot_temperature_comparison(
     t_values: np.ndarray,
     y_history_1: np.ndarray,
@@ -76,7 +82,7 @@ def plot_temperature_comparison(
     title: str,
 ):
   """在同一張圖上疊加兩個不同溫度的濃度變化曲線（實線 vs 虛線）"""
-  fig, ax = plt.subplots(figsize=(8.5, 5.2))
+  fig, ax = plt.subplots(figsize=(5.5, 3.0), dpi=90)
   colors = ["#1f77b4", "#ff7f0e", "#2ca02c"]  # 藍、橘、綠分別對應 A, B, C
 
   for idx, name in enumerate(species_names):
@@ -87,7 +93,7 @@ def plot_temperature_comparison(
         y_history_1[:, idx],
         color=c,
         linestyle="-",
-        linewidth=2.2,
+        linewidth=2.0,
         label=f"[{name}] @ {label_T1}",
     )
     # 溫度 2：虛線
@@ -96,23 +102,25 @@ def plot_temperature_comparison(
         y_history_2[:, idx],
         color=c,
         linestyle="--",
-        linewidth=2.2,
+        linewidth=2.0,
         alpha=0.85,
         label=f"[{name}] @ {label_T2}",
     )
 
-  ax.set_title(title, fontsize=13, fontweight="bold")
-  ax.set_xlabel("Time (s)", fontsize=11)
-  ax.set_ylabel("Concentration (M)", fontsize=11)
-  ax.legend(frameon=True, fontsize=9, ncol=2)
+  ax.set_title(title, fontsize=11, fontweight="bold")
+  ax.set_xlabel("Time (s)", fontsize=9.5)
+  ax.set_ylabel("Concentration (M)", fontsize=9.5)
+  ax.legend(frameon=True, fontsize=7.5, ncol=2)
   ax.grid(True, linestyle="--", alpha=0.5)
   fig.tight_layout()
   return fig
+
+
 def plot_non_isothermal_profile(
     t_values: np.ndarray, y_history: np.ndarray, T_limit_C: float = 120.0
 ):
   """繪製非等溫反應器的雙 Y 軸圖表：左軸為物種濃度 (M)，右軸為反應器溫度 (°C)"""
-  fig, ax1 = plt.subplots(figsize=(8.5, 5.2))
+  fig, ax1 = plt.subplots(figsize=(5.5, 3.0), dpi=90)
 
   species = ["A (Reactant)", "B (Intermediate)", "C (Product)"]
   colors = ["#1f77b4", "#ff7f0e", "#2ca02c"]
@@ -122,12 +130,12 @@ def plot_non_isothermal_profile(
         t_values,
         y_history[:, idx],
         color=colors[idx],
-        linewidth=2.2,
+        linewidth=2.0,
         label=f"[{name}]",
     )
 
-  ax1.set_xlabel("Time (s)", fontsize=11)
-  ax1.set_ylabel("Concentration (M)", fontsize=11, color="#1f77b4")
+  ax1.set_xlabel("Time (s)", fontsize=9.5)
+  ax1.set_ylabel("Concentration (M)", fontsize=9.5, color="#1f77b4")
   ax1.grid(True, linestyle="--", alpha=0.5)
 
   # 建立右側溫度座標軸 (K 轉 °C)
@@ -138,7 +146,7 @@ def plot_non_isothermal_profile(
       T_celsius_curve,
       color="crimson",
       linestyle="-.",
-      linewidth=2.5,
+      linewidth=2.2,
       label="Reactor Temp (°C)",
   )
   ax2.axhline(
@@ -148,7 +156,7 @@ def plot_non_isothermal_profile(
       linewidth=1.5,
       label=f"Safety Limit ({T_limit_C:.0f}°C)",
   )
-  ax2.set_ylabel("Reactor Temperature (°C)", fontsize=11, color="crimson")
+  ax2.set_ylabel("Reactor Temperature (°C)", fontsize=9.5, color="crimson")
 
   # 合併左右兩軸圖例
   lines1, labels1 = ax1.get_legend_handles_labels()
@@ -157,13 +165,13 @@ def plot_non_isothermal_profile(
       lines1 + lines2,
       labels1 + labels2,
       loc="upper right",
-      fontsize=9,
+      fontsize=7.5,
       frameon=True,
   )
 
   plt.title(
       "Non-Isothermal Batch Reactor: Concentration & Thermal Runaway Profile",
-      fontsize=12.5,
+      fontsize=10.5,
       fontweight="bold",
   )
   fig.tight_layout()
@@ -178,7 +186,7 @@ def plot_parameter_fitting(
     r_squared: float,
 ):
   """繪製實驗數據散點與 RK4 最佳擬合曲線對照圖"""
-  fig, ax = plt.subplots(figsize=(8.5, 5.0))
+  fig, ax = plt.subplots(figsize=(5.5, 3.0), dpi=90)
   species = ["A", "B", "C"]
   colors = ["#1f77b4", "#ff7f0e", "#2ca02c"]
 
@@ -188,25 +196,25 @@ def plot_parameter_fitting(
         y_exp[:, i],
         color=colors[i],
         alpha=0.75,
-        s=40,
+        s=30,
         label=f"[{species[i]}] Exp Data",
     )
     ax.plot(
         t_fit,
         y_fit[:, i],
         color=colors[i],
-        linewidth=2.2,
+        linewidth=2.0,
         label=f"[{species[i]}] RK4 Fit",
     )
 
   ax.set_title(
       f"Kinetic Parameter Estimation (Nonlinear Least Squares, R² = {r_squared:.4f})",
-      fontsize=12.5,
+      fontsize=10.5,
       fontweight="bold",
   )
-  ax.set_xlabel("Time (s)", fontsize=11)
-  ax.set_ylabel("Concentration (M)", fontsize=11)
-  ax.legend(ncol=2, fontsize=9, frameon=True)
+  ax.set_xlabel("Time (s)", fontsize=9.5)
+  ax.set_ylabel("Concentration (M)", fontsize=9.5)
+  ax.legend(ncol=2, fontsize=8, frameon=True)
   ax.grid(True, linestyle="--", alpha=0.5)
   fig.tight_layout()
   return fig
