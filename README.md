@@ -83,3 +83,4 @@ R^2 = 1 - [ sum( (y_exp - y_sim)^2 ) / sum( (y_exp - y_exp_avg)^2 ) ]
     執行後瀏覽器會自動打開 http://localhost:8501。點選上方三個分頁即可切換功能，拖拉左側滑桿就能即時看到曲線變化，也能在下方表格下載 CSV 數據檔
 
 ## 4. 成果展示
+<img width="1243" height="546" alt="image 雙溫度比較" src="https://github.com/user-attachments/assets/c838383b-81b0-4abf-b862-ef63997687f2" />
