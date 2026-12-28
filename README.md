@@ -47,7 +47,7 @@ k(T) = A* exp(-Ea/(R*T))
 dT/dt = [ (-ΔH1)*k1*[A] + (-ΔH2)*k2*[B] - (UA/V)*(T - T_coolant) ] / (rho *Cp)
 
 * ΔH1, ΔH2：主反應與副反應莫耳反應焓（J/mol，放熱反應為負值）
-* UA/V：單位體積冷卻熱傳係數（J/(L·s·K)
+* UA/V：單位體積冷卻熱傳係數(J/(L·s·K))
 * T_coolant：冷卻水溫度（K）
 * rho * Cp：溶液的體積熱容量（預設為水溶液 4184 J/(L·K)）
 
@@ -69,18 +69,26 @@ R^2 = 1 - [ sum( (y_exp - y_sim)^2 ) / sum( (y_exp - y_exp_avg)^2 ) ]
 ## 3. 安裝與使用方式
 
 ### 執行環境與必要套件
-    執行環境與必要套件
-    Python 版本： Python 3.10 以上
-    必要套件： numpy、scipy、matplotlib、pandas、streamlit
+* **Python 版本：** Python 3.10 以上
+* **必要套件：** `numpy`、`scipy`、`matplotlib`、`pandas`、`streamlit`
 
 ### 安裝步驟
-    複製本儲存庫至本機：
-    git clone [https://github.com/b15504005-academic/Computer-term-project-.git](https://github.com/b15504005-academic/Computer-term-project-.git)
-    cd Computer-term-project-
+1. 複製本儲存庫至本機：
+   ```bash
+   git clone [https://github.com/b15504005-academic/Computer-term-project-.git](https://github.com/b15504005-academic/Computer-term-project-.git)
+   cd Computer-term-project-
+   ```
+2. 安裝所需相依套件：
+   ```bash
+   pip install -r requirements.txt
+   ```
 
 ### 執行方式
-    在終端機中輸入:streamlit run app.py
-    執行後瀏覽器會自動打開 http://localhost:8501。點選上方三個分頁即可切換功能，拖拉左側滑桿就能即時看到曲線變化，也能在下方表格下載 CSV 數據檔
+在終端機中輸入以下指令啟動網頁介面：
+```bash
+streamlit run app.py
+```
+執行後瀏覽器會自動打開 `http://localhost:8501`。點選上方三個分頁即可切換功能，拖拉左側滑桿就能即時看到曲線變化，也能在下方表格下載 CSV 數據檔。
 
 ## 4. 成果展示
 <img width="1243" height="546" alt="image 雙溫度比較" src="https://github.com/user-attachments/assets/c838383b-81b0-4abf-b862-ef63997687f2" />
