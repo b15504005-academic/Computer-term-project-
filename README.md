@@ -19,7 +19,7 @@ Interactive Chemical Reaction Kinetics & Process Optimization Simulator
 ### (1) Arrhenius 溫度效應方程式
 反應速率常數 k 隨絕對溫度 T 的變化遵循 Arrhenius 定律：
 
-k(T) = A*e^({Ea}/{R T})
+k(T) = A* exp(-Ea/(R*T))
 其中:
 * k：反應速率常數（1/s）
 * A：頻率因子 / 指前因子（1/s）
@@ -44,7 +44,7 @@ k(T) = A*e^({Ea}/{R T})
 ### (3) 非等溫批次反應器能量平衡（Thermal Runaway 模型）
 在非等溫放熱反應中，反應器溫度 T(t) 成為第四個狀態變數，需將質量平衡與能量守恆聯立求解：
 
-dT/dt = (-ΔH1)*k1*[A] + (-ΔH2)*k2*[B] - (UA/V)*(T - T_coolant)/(rho C_p)
+dT/dt = [ (-ΔH1)*k1*[A] + (-ΔH2)*k2*[B] - (UA/V)*(T - T_coolant) ] / (rho *Cp)
 
 * ΔH1, ΔH2：主反應與副反應莫耳反應焓（J/mol，放熱反應為負值）
 * UA/V：單位體積冷卻熱傳係數（J/(L·s·K)
@@ -98,7 +98,6 @@ R^2 = 1 - [ sum( (y_exp - y_sim)^2 ) / sum( (y_exp - y_exp_avg)^2 ) ]
 | **`optimizer.py`** | `generate_synthetic_experiment()`<br>`fit_consecutive_kinetics()` | 負責產生模擬實驗數據，並呼叫 `scipy.optimize.curve_fit` 執行 **最小平方法參數擬合**，反推 k1, k2 的最佳數值、誤差範圍與 R^2。 |
 | **`plots.py`** | `analyze_consecutive_metrics()`<br>`plot_concentration_profile()`<br>`plot_temperature_comparison()`<br>`plot_non_isothermal_profile()`<br>`plot_parameter_fitting()` | 負責找出中間產物最高點（t_max）與半衰期，並使用 `Matplotlib` 畫出濃度變化圖、雙溫度疊圖、雙 Y 軸溫度飆升圖與擬合散點圖。 |
 | **`app.py`** | Streamlit 網頁主程式 | 整合上述所有模組，建立三個功能分頁（Tabs）、左側參數滑桿、上方 KPI 指標卡片、熱失控警告提示與 CSV 數據下載按鈕。 |
-| **`main_2.py`** | `run_phase1_demo()` | 終端機測試腳本，用來快速驗證手寫 RK4 的計算精度。 |
 
 ---
 
@@ -112,3 +111,5 @@ R^2 = 1 - [ sum( (y_exp - y_sim)^2 ) / sum( (y_exp - y_exp_avg)^2 ) ]
    * NumPy 官方文件：https://numpy.org/doc/
    * Streamlit 官方文件：https://docs.streamlit.io/
    * Matplotlib 官方文件：https://matplotlib.org/stable/
+3. **Github 已知程式使用**
+   * 此Term project並未使用Github上已存在之程式
