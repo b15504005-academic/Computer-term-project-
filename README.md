@@ -84,3 +84,5 @@ R^2 = 1 - [ sum( (y_exp - y_sim)^2 ) / sum( (y_exp - y_exp_avg)^2 ) ]
 
 ## 4. 成果展示
 <img width="1243" height="546" alt="image 雙溫度比較" src="https://github.com/user-attachments/assets/c838383b-81b0-4abf-b862-ef63997687f2" />
+<img width="1053" height="505" alt="image 過熱崩潰" src="https://github.com/user-attachments/assets/4a33d740-2f12-4f9f-aa17-5e5157e9ab9e" />
+<img width="1257" height="567" alt="image 實驗模擬" src="https://github.com/user-attachments/assets/9d322433-9772-4c33-a240-ccd3c245ebd5" />
